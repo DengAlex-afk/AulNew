@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AulCake - Kue Khas Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-title {
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .elegant-title {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd9, #f48fb1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .falling-cakes {
+            position: absolute;
+            top: -100px;
+            width: 100%;
+            height: 120%;
+            pointer-events: none;
+        }
+        
+        .cake-emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .menu-bg {
+            background: linear-gradient(45deg, #f8bbd9, #fce4ec);
+        }
+        
+        .order-bg {
+            background: linear-gradient(135deg, #f48fb1, #fce4ec);
+        }
+        
+        .contact-bg {
+            background: linear-gradient(45deg, #f8bbd9, #fff3e0);
+        }
+        
+        .membership-bg {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+        }
+        
+        .auth-container {
+            max-width: 450px;
+            width: 100%;
+        }
+        
+        .auth-form {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        .form-toggle {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .toggle-link {
+            color: #ec4899;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .toggle-link:hover {
+            color: #be185d;
+        }
+        
+        .input-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .input-group label {
+            display: block;
+            color: #374151;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #ec4899;
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .btn-primary {
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, #ec4899, #f43f5e);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .password-toggle {
+            position: relative;
+        }
+        
+        .password-toggle-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #9ca3af;
+            font-size: 1.25rem;
+            padding: 0.5rem;
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .nav-active {
+            background-color: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+        
+        .nav-btn.active {
+            color: #fbbf24 !important;
+            font-weight: bold;
+        }
+        
+        .nav-btn-mobile.active {
+            color: #fbbf24 !important;
+            font-weight: bold;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.7) translateY(50px);
+            transition: all 0.3s ease;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-overlay.show .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            animation: bounce 0.6s ease-out;
+        }
+        
+        .contact-icon {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% {
+                transform: translate3d(0,0,0);
+            }
+            40%, 43% {
+                transform: translate3d(0,-15px,0);
+            }
+            70% {
+                transform: translate3d(0,-7px,0);
+            }
+            90% {
+                transform: translate3d(0,-2px,0);
+            }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f59e0b;
+            animation: confetti-fall 3s linear infinite;
+        }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="smooth-scroll">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-4 bg-pink-800 bg-opacity-90 backdrop-blur-sm">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-bold text-white cursor-pointer" onclick="showPage('home')">🧁 AulCake</div>
+            <div class="hidden md:flex space-x-8">
+                <button onclick="showPage('home')" class="nav-btn text-white hover:text-yellow-300 transition-colors duration-300 active">Beranda</button>
+                <button onclick="showPage('menu')" class="nav-btn text-white hover:text-yellow-300 transition-colors duration-300">Menu</button>
+                <button onclick="showPage('order')" class="nav-btn text-white hover:text-yellow-300 transition-colors duration-300">Pesan</button>
+                <button onclick="showPage('contact')" class="nav-btn text-white hover:text-yellow-300 transition-colors duration-300">Kontak</button>
+                <button onclick="showPage('membership')" class="nav-btn text-white hover:text-yellow-300 transition-colors duration-300">Member</button>
+            </div>
+            <button id="mobile-menu" class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-nav" class="hidden md:hidden bg-black bg-opacity-90 mt-4 rounded-lg mx-6">
+            <div class="flex flex-col space-y-2 p-4">
+                <button onclick="showPage('home')" class="nav-btn-mobile text-white hover:text-yellow-300 transition-colors duration-300 text-left py-2">Beranda</button>
+                <button onclick="showPage('menu')" class="nav-btn-mobile text-white hover:text-yellow-300 transition-colors duration-300 text-left py-2">Menu</button>
+                <button onclick="showPage('order')" class="nav-btn-mobile text-white hover:text-yellow-300 transition-colors duration-300 text-left py-2">Pesan</button>
+                <button onclick="showPage('contact')" class="nav-btn-mobile text-white hover:text-yellow-300 transition-colors duration-300 text-left py-2">Kontak</button>
+                <button onclick="showPage('membership')" class="nav-btn-mobile text-white hover:text-yellow-300 transition-colors duration-300 text-left py-2">Member</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div id="main-content">
+        
+        <!-- Home Page -->
+        <div id="page-home" class="page active">
+            <section class="hero-bg min-h-screen flex items-center justify-center text-white pt-20">
+                <div class="falling-cakes" id="falling-cakes"></div>
+                <div class="text-center px-6 relative z-10">
+                    <h1 class="hero-title text-6xl md:text-8xl font-bold mb-6 animate-pulse">AulCake</h1>
+                    <p class="text-xl md:text-2xl mb-6 max-w-2xl mx-auto">Nikmati kelezatan kue khas Indonesia yang dibuat dengan cinta dan resep turun temurun</p>
+                    
+                    <!-- Owner Info -->
+                    <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-6 mb-8 max-w-lg mx-auto">
+                        <div class="flex items-center justify-center space-x-4 mb-4">
+                            <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center text-2xl">
+                                <img src="aul.jpg" alt="Ibu Aulia" class="w-14 h-14 object-cover rounded-full">
+                            </div>
+                            <div class="text-left">
+                                <h3 class="text-xl font-bold">Ibu Aulia</h3>
+                                <p class="text-sm opacity-90">Pemilik & Chef Utama</p>
+                            </div>
+                        </div>
+                        <p class="text-sm leading-relaxed opacity-90">
+                            "Dengan pengalaman lebih dari 15 tahun, saya berkomitmen menghadirkan kue tradisional Indonesia terbaik dengan bahan-bahan pilihan dan resep keluarga yang telah diwariskan turun temurun."
+                        </p>
+                    </div>
+                    
+                    <button onclick="showPage('menu')" class="bg-white text-pink-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-orange-100 hover:text-pink-800 transition-all duration-300 transform hover:scale-105">
+                        Lihat Menu 🍰
+                    </button>
+                    
+                    <!-- Additional Info Cards -->
+                    <div class="grid md:grid-cols-3 gap-6 mt-12 max-w-4xl mx-auto">
+                        <div class="bg-white bg-opacity-15 backdrop-blur-sm rounded-xl p-6 text-center">
+                            <div class="text-3xl mb-3">🏆</div>
+                            <h4 class="font-bold text-lg mb-2">Kualitas Terjamin</h4>
+                            <p class="text-sm opacity-90">Menggunakan bahan-bahan premium dan resep tradisional yang telah teruji</p>
+                        </div>
+                        <div class="bg-white bg-opacity-15 backdrop-blur-sm rounded-xl p-6 text-center">
+                            <div class="text-3xl mb-3">🚚</div>
+                            <h4 class="font-bold text-lg mb-2">Delivery Tersedia</h4>
+                            <p class="text-sm opacity-90">Antar langsung ke rumah Anda dengan kemasan yang aman dan higienis</p>
+                        </div>
+                        <div class="bg-white bg-opacity-15 backdrop-blur-sm rounded-xl p-6 text-center">
+                            <div class="text-3xl mb-3">⭐</div>
+                            <h4 class="font-bold text-lg mb-2">Trusted Since 2025</h4>
+                            <p class="text-sm opacity-90">Dipercaya ribuan pelanggan dengan rating 4.9/5 di berbagai platform</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 max-w-2xl mx-auto">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold">15+</div>
+                            <div class="text-sm opacity-80">Tahun Pengalaman</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold">5000+</div>
+                            <div class="text-sm opacity-80">Pelanggan Puas</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold">20+</div>
+                            <div class="text-sm opacity-80">Varian Kue</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold">4.9⭐</div>
+                            <div class="text-sm opacity-80">Rating Pelanggan</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Menu Page -->
+        <div id="page-menu" class="page">
+            <section class="menu-bg min-h-screen py-20 relative overflow-hidden">
+                <div class="falling-cakes" id="falling-cakes-menu"></div>
+                <div class="container mx-auto px-6 relative z-10">
+                    <h2 class="elegant-title text-5xl font-bold text-center text-white mb-6">Menu Kue Spesial</h2>
+                    <p class="text-xl text-center text-white mb-4 max-w-3xl mx-auto opacity-90">
+                        Koleksi kue tradisional Indonesia terbaik dengan cita rasa autentik dan kualitas premium
+                    </p>
+                    <div class="text-center text-white mb-12 opacity-80">
+                        <p class="text-lg">✨ Dibuat fresh setiap hari dengan bahan-bahan pilihan ✨</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Klepon -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-2xl card-hover">
+                            <div class="h-48 bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center">
+                                <div class="text-center text-gray-500">
+                                    <img src="Klepon.jpg" alt="Klepon" class="w-32 h-32 object-cover rounded-full mb-2">
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2">Klepon</h3>
+                                <p class="text-gray-600 mb-4">Kue tradisional berisi gula merah dengan taburan kelapa parut</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-2xl font-bold text-green-600">Rp 15.000</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <button onclick="changeQuantity('klepon', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">-</button>
+                                        <span id="quantity-klepon" class="font-semibold text-lg min-w-[2rem] text-center">1</span>
+                                        <button onclick="changeQuantity('klepon', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">+</button>
+                                    </div>
+                                    <button onclick="addToOrderWithQuantity('Klepon', 15000, 'klepon')" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Onde-onde -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-2xl card-hover">
+                            <div class="h-48 bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center">
+                                <div class="text-center text-gray-500">
+                                    <img src="ondeonde.jpg" alt="Onde-onde" class="w-32 h-32 object-cover rounded-full mb-2">
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2">Onde-onde</h3>
+                                <p class="text-gray-600 mb-4">Kue bulat berisi kacang hijau dengan wijen di luar</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-2xl font-bold text-yellow-600">Rp 12.000</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <button onclick="changeQuantity('onde', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">-</button>
+                                        <span id="quantity-onde" class="font-semibold text-lg min-w-[2rem] text-center">1</span>
+                                        <button onclick="changeQuantity('onde', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">+</button>
+                                    </div>
+                                    <button onclick="addToOrderWithQuantity('Onde-onde', 12000, 'onde')" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition-colors">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kue Lapis -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-2xl card-hover">
+                            <div class="h-48 bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center">
+                                <div class="text-center text-gray-500">
+                                    <img src="kue lapis.jpg" alt="Kue Lapis" class="w-32 h-32 object-cover rounded-full mb-2">
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2">Kue Lapis</h3>
+                                <p class="text-gray-600 mb-4">Kue berlapis dengan berbagai warna dan rasa yang manis</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-2xl font-bold text-pink-600">Rp 25.000</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <button onclick="changeQuantity('lapis', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">-</button>
+                                        <span id="quantity-lapis" class="font-semibold text-lg min-w-[2rem] text-center">1</span>
+                                        <button onclick="changeQuantity('lapis', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">+</button>
+                                    </div>
+                                    <button onclick="addToOrderWithQuantity('Kue Lapis', 25000, 'lapis')" class="bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600 transition-colors">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Serabi -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-2xl card-hover">
+                            <div class="h-48 bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center">
+                                <div class="text-center text-gray-500">
+                                    <img src="serabi.jpg" alt="Serabi" class="w-32 h-32 object-cover rounded-full mb-2">
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2">Serabi</h3>
+                                <p class="text-gray-600 mb-4">Kue tradisional dengan topping kelapa dan gula merah</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-2xl font-bold text-orange-600">Rp 18.000</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <button onclick="changeQuantity('serabi', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">-</button>
+                                        <span id="quantity-serabi" class="font-semibold text-lg min-w-[2rem] text-center">1</span>
+                                        <button onclick="changeQuantity('serabi', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">+</button>
+                                    </div>
+                                    <button onclick="addToOrderWithQuantity('Serabi', 18000, 'serabi')" class="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kue Putu -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-2xl card-hover">
+                            <div class="h-48 bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center">
+                                <div class="text-center text-gray-500">
+                                    <img src="putu.jpg" alt="Kue Putu" class="w-32 h-32 object-cover rounded-full mb-2">
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2">Kue Putu</h3>
+                                <p class="text-gray-600 mb-4">Kue bambu dengan isian gula merah dan kelapa parut</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-2xl font-bold text-green-600">Rp 10.000</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <button onclick="changeQuantity('putu', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">-</button>
+                                        <span id="quantity-putu" class="font-semibold text-lg min-w-[2rem] text-center">1</span>
+                                        <button onclick="changeQuantity('putu', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">+</button>
+                                    </div>
+                                    <button onclick="addToOrderWithQuantity('Kue Putu', 10000, 'putu')" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dadar Gulung -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-2xl card-hover">
+                            <div class="h-48 bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center">
+                                <div class="text-center text-gray-500">
+                                    <img src="dadar.jpg" alt="Dadar Gulung" class="w-32 h-32 object-cover rounded-full mb-2">
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2">Dadar Gulung</h3>
+                                <p class="text-gray-600 mb-4">Pancake hijau pandan berisi kelapa manis</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-2xl font-bold text-green-600">Rp 20.000</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <button onclick="changeQuantity('dadar', -1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">-</button>
+                                        <span id="quantity-dadar" class="font-semibold text-lg min-w-[2rem] text-center">1</span>
+                                        <button onclick="changeQuantity('dadar', 1)" class="bg-gray-200 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-300 transition-colors">+</button>
+                                    </div>
+                                    <button onclick="addToOrderWithQuantity('Dadar Gulung', 20000, 'dadar')" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors">Pesan</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Order Button -->
+                    <div class="text-center mt-12">
+                        <button onclick="showPage('order')" class="bg-white text-pink-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-orange-100 hover:text-pink-800 transition-all duration-300 transform hover:scale-105">
+                            Lanjut ke Pemesanan 🛒
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Order Page -->
+        <div id="page-order" class="page">
+            <section class="order-bg min-h-screen py-20 relative overflow-hidden">
+                <div class="falling-cakes" id="falling-cakes-order"></div>
+                <div class="container mx-auto px-6 relative z-10">
+                    <h2 class="elegant-title text-5xl font-bold text-center text-white mb-6">Pesan Sekarang</h2>
+                    <p class="text-xl text-center text-white mb-4 max-w-3xl mx-auto opacity-90">
+                        Lengkapi data pemesanan Anda dan nikmati kue tradisional terbaik langsung di rumah
+                    </p>
+                    <div class="text-center text-white mb-12 opacity-80">
+                        <p class="text-lg">🚚 Gratis ongkir untuk pembelian minimal Rp 100.000 🚚</p>
+                    </div>
+                    <div class="max-w-4xl mx-auto">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <!-- Order Summary -->
+                            <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-6">Pesanan Anda</h3>
+                                <div id="orderSummary" class="space-y-4 mb-6">
+                                    <p class="text-gray-600">Belum ada pesanan. <button onclick="showPage('menu')" class="text-purple-600 underline hover:text-purple-800">Pilih menu di sini!</button></p>
+                                </div>
+                                <div class="border-t pt-4">
+                                    <div class="flex justify-between items-center text-xl font-bold">
+                                        <span>Total:</span>
+                                        <span id="totalPrice" class="text-pink-600">Rp 0</span>
+                                    </div>
+                                </div>
+                                <button onclick="clearOrder()" class="w-full mt-4 bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition-colors">
+                                    Hapus Semua
+                                </button>
+                            </div>
+
+                            <!-- Order Form -->
+                            <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-6">Data Pemesanan</h3>
+                                <form id="orderForm" class="space-y-4">
+                                    <div>
+                                        <label class="block text-gray-700 font-semibold mb-2">Nama Lengkap</label>
+                                        <input type="text" id="customerName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 font-semibold mb-2">No. WhatsApp</label>
+                                        <input type="tel" id="customerPhone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 font-semibold mb-2">Alamat Lengkap</label>
+                                        <textarea id="customerAddress" required rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent"></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 font-semibold mb-2">Tanggal Pengambilan</label>
+                                        <input type="date" id="pickupDate" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-700 font-semibold mb-2">Catatan Khusus</label>
+                                        <textarea id="orderNotes" rows="2" placeholder="Opsional" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent"></textarea>
+                                    </div>
+                                    <button type="submit" class="w-full bg-pink-600 text-white py-4 rounded-lg text-lg font-semibold hover:bg-pink-700 transition-colors transform hover:scale-105">
+                                        Kirim Pesanan 🚀
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Membership Page -->
+        <div id="page-membership" class="page">
+            <section class="membership-bg min-h-screen flex items-center justify-center py-20 relative overflow-hidden">
+                <div class="falling-cakes" id="falling-cakes-membership"></div>
+                <div class="relative z-10 w-full">
+                    <div class="text-center mb-12 px-6">
+                        <h1 class="elegant-title text-5xl font-bold text-white mb-4">Bergabung dengan AulCake</h1>
+                        <p class="text-xl text-white opacity-90 max-w-2xl mx-auto">Dapatkan keuntungan eksklusif, diskon spesial, dan akses early bird untuk produk terbaru kami</p>
+                    </div>
+                    
+                    <div class="flex justify-center px-6">
+                        <div class="auth-container">
+                            <!-- Sign In Form -->
+                            <div id="signin-form" class="form-section active">
+                                <div class="auth-form">
+                                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Masuk Akun</h2>
+                                    <form id="signinForm" class="space-y-4">
+                                        <div class="input-group">
+                                            <label>Email atau Telepon</label>
+                                            <input type="text" required placeholder="Masukkan email atau nomor telepon">
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Kata Sandi</label>
+                                            <div class="password-toggle">
+                                                <input type="password" id="signin-password" required placeholder="Masukkan kata sandi">
+                                                <button type="button" class="password-toggle-btn" onclick="togglePassword('signin-password')">
+                                                    👁️
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center justify-between mb-6">
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="w-4 h-4 rounded border-gray-300">
+                                                <span class="ml-2 text-sm text-gray-600">Ingat saya</span>
+                                            </label>
+                                            <a href="#" class="text-sm text-pink-600 hover:text-pink-800">Lupa kata sandi?</a>
+                                        </div>
+                                        <button type="submit" class="btn-primary">
+                                            Masuk Sekarang 🚀
+                                        </button>
+                                    </form>
+                                    <div class="form-toggle">
+                                        <p class="text-gray-600">Belum punya akun? <span class="toggle-link" onclick="switchForm('signup')">Daftar di sini</span></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sign Up Form -->
+                            <div id="signup-form" class="form-section">
+                                <div class="auth-form">
+                                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Buat Akun Baru</h2>
+                                    <form id="signupForm" class="space-y-4">
+                                        <div class="input-group">
+                                            <label>Nama Lengkap</label>
+                                            <input type="text" required placeholder="Nama lengkap Anda">
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Email</label>
+                                            <input type="email" required placeholder="Email Anda">
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Nomor Telepon</label>
+                                            <input type="tel" required placeholder="Nomor WhatsApp Anda">
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Kata Sandi</label>
+                                            <div class="password-toggle">
+                                                <input type="password" id="signup-password" required placeholder="Minimal 8 karakter">
+                                                <button type="button" class="password-toggle-btn" onclick="togglePassword('signup-password')">
+                                                    👁️
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="input-group">
+                                            <label>Konfirmasi Kata Sandi</label>
+                                            <div class="password-toggle">
+                                                <input type="password" id="confirm-password" required placeholder="Ulangi kata sandi">
+                                                <button type="button" class="password-toggle-btn" onclick="togglePassword('confirm-password')">
+                                                    👁️
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center mb-6">
+                                            <input type="checkbox" id="terms" required class="w-4 h-4 rounded border-gray-300">
+                                            <span class="ml-2 text-sm text-gray-600">Saya setuju dengan <a href="#" class="text-pink-600 hover:text-pink-800">syarat & ketentuan</a></span>
+                                        </div>
+                                        <button type="submit" class="btn-primary">
+                                            Daftar Sekarang ✨
+                                        </button>
+                                    </form>
+                                    <div class="form-toggle">
+                                        <p class="text-gray-600">Sudah punya akun? <span class="toggle-link" onclick="switchForm('signin')">Masuk di sini</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Benefits Section -->
+                    <div class="max-w-5xl mx-auto mt-16 px-6">
+                        <h3 class="text-center text-white text-2xl font-bold mb-8">Keuntungan Menjadi Member AulCake</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 text-center text-white border border-white border-opacity-20">
+                                <div class="text-4xl mb-3">🎁</div>
+                                <h4 class="font-bold text-lg mb-2">Diskon Eksklusif</h4>
+                                <p class="text-sm opacity-90">Dapatkan diskon hingga 20% untuk setiap pembelian</p>
+                            </div>
+                            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 text-center text-white border border-white border-opacity-20">
+                                <div class="text-4xl mb-3">⭐</div>
+                                <h4 class="font-bold text-lg mb-2">Poin Reward</h4>
+                                <p class="text-sm opacity-90">Kumpulkan poin setiap pembelian dan tukar dengan hadiah menarik</p>
+                            </div>
+                            <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-xl p-6 text-center text-white border border-white border-opacity-20">
+                                <div class="text-4xl mb-3">🎊</div>
+                                <h4 class="font-bold text-lg mb-2">Early Access</h4>
+                                <p class="text-sm opacity-90">Akses pertama untuk produk dan promo terbaru kami</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="page-contact" class="page">
+            <section class="contact-bg min-h-screen py-20 relative overflow-hidden">
+                <div class="falling-cakes" id="falling-cakes-contact"></div>
+                <div class="container mx-auto px-6 relative z-10">
+                    <h2 class="elegant-title text-5xl font-bold text-center text-white mb-6">Hubungi Kami</h2>
+                    <p class="text-xl text-center text-white mb-4 max-w-3xl mx-auto opacity-90">
+                        Ada pertanyaan atau ingin konsultasi menu? Tim kami siap membantu Anda kapan saja
+                    </p>
+                    <div class="text-center text-white mb-12 opacity-80">
+                        <p class="text-lg">💬 Respon cepat dalam 1 jam di jam kerja 💬</p>
+                    </div>
+                    <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">Informasi Kontak</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-blue-100 p-3 rounded-full">
+                                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">WhatsApp</p>
+                                        <p class="text-gray-600">+62 824-9873-5734</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-green-100 p-3 rounded-full">
+                                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Alamat</p>
+                                        <p class="text-gray-600">Jl Cendrawasih No 5, Makassar 80115</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div class="bg-purple-100 p-3 rounded-full">
+                                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Jam Operasional</p>
+                                        <p class="text-gray-600">Senin - Minggu: 08:00 - 20:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">Kirim Pesan</h3>
+                            <form id="contactForm" class="space-y-4">
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">Nama</label>
+                                    <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">Email</label>
+                                    <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-semibold mb-2">Pesan</label>
+                                    <textarea required rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                                    Kirim Pesan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-content">
+            <div id="modalIcon" class="success-icon">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 id="modalTitle" class="text-2xl font-bold text-gray-800 mb-4">Pesanan Berhasil Dikirim! 🎉</h3>
+            <p id="modalMessage" class="text-gray-600 mb-6 leading-relaxed">
+                Terima kasih atas pesanan Anda! Tim AulCake akan segera menghubungi Anda melalui WhatsApp untuk konfirmasi dan detail pengiriman.
+            </p>
+            <div id="modalDetails" class="bg-gray-50 rounded-lg p-4 mb-6 text-left">
+                <h4 class="font-semibold text-gray-800 mb-2">Detail Pesanan:</h4>
+                <div id="modalOrderSummary" class="text-sm text-gray-600"></div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="closeModal()" class="flex-1 bg-gray-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-gray-600 transition-colors">
+                    Tutup
+                </button>
+                <button onclick="contactWhatsApp()" class="flex-1 bg-green-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-green-600 transition-colors">
+                    Chat WhatsApp 📱
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Company Info -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-pink-300">🧁 AulCake</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Menyajikan kue tradisional Indonesia terbaik dengan cita rasa autentik dan kualitas premium sejak 2025.
+                    </p>
+                    <div class="flex space-x-3 mt-4">
+                        <div class="bg-pink-600 p-2 rounded-full">📱</div>
+                        <div class="bg-pink-600 p-2 rounded-full">📧</div>
+                        <div class="bg-pink-600 p-2 rounded-full">📍</div>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-pink-300">Menu Populer</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li>• Klepon Premium</li>
+                        <li>• Kue Lapis Legit</li>
+                        <li>• Onde-onde Spesial</li>
+                        <li>• Serabi Notosuman</li>
+                        <li>• Dadar Gulung Pandan</li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-pink-300">Hubungi Kami</h4>
+                    <div class="space-y-2 text-sm text-gray-300">
+                        <p>📞 +62 824-9873-5734</p>
+                        <p>📧 AulCake@gmail.com</p>
+                        <p>📍 Jl Cendrawasih No 5</p>
+                        <p>   Makassar 80115</p>
+                        <p>🕒 Senin-Minggu: 08:00-20:00</p>
+                    </div>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-pink-300">Layanan Kami</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li>✅ Pemesanan Online</li>
+                        <li>✅ Delivery Gratis (min. 100k)</li>
+                        <li>✅ Custom Kue Ulang Tahun</li>
+                        <li>✅ Catering Event</li>
+                        <li>✅ Konsultasi Menu</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-700 pt-6 text-center">
+                <p class="text-lg mb-2">© 2025 AulCake - Kue Khas Indonesia dengan Cinta ❤️</p>
+                <p class="text-gray-400 text-sm">Dibuat dengan teknologi modern untuk pengalaman terbaik | Semua hak cipta dilindungi</p>
+                <div class="flex justify-center space-x-6 mt-4 text-sm text-gray-400">
+                    <span>Kebijakan Privasi</span>
+                    <span>•</span>
+                    <span>Syarat & Ketentuan</span>
+                    <span>•</span>
+                    <span>FAQ</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Google Sheets URL for membership data
+        const MEMBERSHIP_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwTycUtWbIG0Y0P2W6C_AD7U9EhAN1D3outLAhyY_vdj6Bfmcqf-1_F7En7ZU-Y5p8k/exec';
+        
+        // Order management
+        let orderItems = [];
+        let totalPrice = 0;
+        let currentPage = 'home';
+        
+        // Quantity management for menu items
+        let quantities = {
+            klepon: 1,
+            onde: 1,
+            lapis: 1,
+            serabi: 1,
+            putu: 1,
+            dadar: 1
+        };
+
+        // Page navigation function
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById('page-' + pageId).classList.add('active');
+            
+            // Update navigation buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to current page button
+            document.querySelectorAll(`[onclick="showPage('${pageId}')"]`).forEach(btn => {
+                btn.classList.add('active');
+            });
+            
+            // Close mobile menu if open
+            document.getElementById('mobile-nav').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            currentPage = pageId;
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileNav.classList.toggle('hidden');
+        });
+
+        // Change quantity function
+        function changeQuantity(itemId, change) {
+            quantities[itemId] = Math.max(1, quantities[itemId] + change);
+            document.getElementById('quantity-' + itemId).textContent = quantities[itemId];
+        }
+
+        // Add to order with quantity
+        function addToOrderWithQuantity(itemName, price, itemId) {
+            const quantity = quantities[itemId];
+            const existingItem = orderItems.find(item => item.name === itemName);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                orderItems.push({
+                    name: itemName,
+                    price: price,
+                    quantity: quantity
+                });
+            }
+            
+            updateOrderSummary();
+            
+            // Reset quantity to 1
+            quantities[itemId] = 1;
+            document.getElementById('quantity-' + itemId).textContent = 1;
+            
+            // Show success message
+            showNotification(`${quantity}x ${itemName} ditambahkan ke pesanan!`, 'success');
+            
+            // Auto navigate to order page after adding item
+            setTimeout(() => {
+                showPage('order');
+            }, 1500);
+        }
+
+        // Add to order function
+        function addToOrder(itemName, price) {
+            const existingItem = orderItems.find(item => item.name === itemName);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                orderItems.push({
+                    name: itemName,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            updateOrderSummary();
+            
+            // Show success message
+            showNotification(`${itemName} ditambahkan ke pesanan!`, 'success');
+            
+            // Auto navigate to order page after adding item
+            setTimeout(() => {
+                showPage('order');
+            }, 1500);
+        }
+
+        // Update order summary
+        function updateOrderSummary() {
+            const orderSummary = document.getElementById('orderSummary');
+            const totalPriceElement = document.getElementById('totalPrice');
+            
+            if (orderItems.length === 0) {
+                orderSummary.innerHTML = '<p class="text-gray-600">Belum ada pesanan. <button onclick="showPage(\'menu\')" class="text-purple-600 underline hover:text-purple-800">Pilih menu di sini!</button></p>';
+                totalPrice = 0;
+            } else {
+                let summaryHTML = '';
+                totalPrice = 0;
+                
+                orderItems.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    totalPrice += itemTotal;
+                    
+                    summaryHTML += `
+                        <div class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                            <div>
+                                <p class="font-semibold">${item.name}</p>
+                                <p class="text-sm text-gray-600">${item.quantity}x Rp ${item.price.toLocaleString()}</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-bold">Rp ${itemTotal.toLocaleString()}</span>
+                                <button onclick="removeFromOrder(${index})" class="text-red-500 hover:text-red-700">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                orderSummary.innerHTML = summaryHTML;
+            }
+            
+            totalPriceElement.textContent = `Rp ${totalPrice.toLocaleString()}`;
+        }
+
+        // Remove from order
+        function removeFromOrder(index) {
+            orderItems.splice(index, 1);
+            updateOrderSummary();
+            showNotification('Item dihapus dari pesanan', 'info');
+        }
+
+        // Clear order
+        function clearOrder() {
+            orderItems = [];
+            updateOrderSummary();
+            showNotification('Semua pesanan dihapus', 'info');
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 px-6 py-3 rounded-lg text-white font-semibold transform translate-x-full transition-transform duration-300 ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 'bg-blue-500'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Order form submission
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (orderItems.length === 0) {
+                showNotification('Pilih menu terlebih dahulu!', 'error');
+                return;
+            }
+            
+            const formData = {
+                customerName: document.getElementById('customerName').value,
+                customerPhone: document.getElementById('customerPhone').value,
+                customerAddress: document.getElementById('customerAddress').value,
+                pickupDate: document.getElementById('pickupDate').value,
+                orderNotes: document.getElementById('orderNotes').value,
+                orderItems: orderItems,
+                totalPrice: totalPrice,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Submit to Google Sheets (mode no-cors)
+            submitToGoogleSheets(formData);
+        });
+
+        // Submit to Google Sheets
+        function submitToGoogleSheets(formData) {
+            // URL Google Apps Script Web App (ganti dengan URL Anda)
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbxGGOsvjTi3a40dA3gAswKpX5uwWQCfWabD6ZjpC5ix-wASc0ZX1HIsMGBwy0xG/exec';
+            
+            const orderSummary = orderItems.map(item => 
+                `${item.name} (${item.quantity}x) - Rp ${(item.price * item.quantity).toLocaleString()}`
+            ).join('\n');
+            
+            const dataToSend = {
+                nama: formData.customerName,
+                telepon: formData.customerPhone,
+                alamat: formData.customerAddress,
+                tanggal_ambil: formData.pickupDate,
+                catatan: formData.orderNotes,
+                pesanan: orderSummary,
+                total: `Rp ${formData.totalPrice.toLocaleString()}`,
+                waktu_pesan: formData.timestamp
+            };
+            
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(dataToSend)
+            })
+            .then(() => {
+                showSuccessModal('order', formData);
+                
+                // Reset form and order
+                document.getElementById('orderForm').reset();
+                clearOrder();
+            })
+            .catch(() => {
+                // Karena mode no-cors, kita anggap berhasil
+                showSuccessModal('order', formData);
+                
+                // Reset form and order
+                document.getElementById('orderForm').reset();
+                clearOrder();
+            });
+        }
+
+        // Show success modal
+        function showSuccessModal(type, data = null) {
+            const modal = document.getElementById('successModal');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            const modalDetails = document.getElementById('modalDetails');
+            const modalOrderSummary = document.getElementById('modalOrderSummary');
+            
+            if (type === 'order') {
+                // Order success modal
+                modalIcon.className = 'success-icon';
+                modalIcon.innerHTML = `
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                `;
+                modalTitle.textContent = 'Pesanan Berhasil Dikirim! 🎉';
+                modalMessage.innerHTML = `
+                    Terima kasih <strong>${data.customerName}</strong>! Pesanan Anda telah berhasil diterima. 
+                    Tim AulCake akan segera menghubungi Anda melalui WhatsApp di nomor <strong>${data.customerPhone}</strong> 
+                    untuk konfirmasi dan detail pengiriman.
+                `;
+                
+                // Show order details
+                modalDetails.style.display = 'block';
+                let orderDetailsHTML = `
+                    <div class="space-y-2">
+                        <div><strong>Nama:</strong> ${data.customerName}</div>
+                        <div><strong>Telepon:</strong> ${data.customerPhone}</div>
+                        <div><strong>Alamat:</strong> ${data.customerAddress}</div>
+                        <div><strong>Tanggal Ambil:</strong> ${new Date(data.pickupDate).toLocaleDateString('id-ID')}</div>
+                        ${data.orderNotes ? `<div><strong>Catatan:</strong> ${data.orderNotes}</div>` : ''}
+                        <div class="border-t pt-2 mt-2">
+                            <strong>Pesanan:</strong>
+                            <div class="ml-4 mt-1">
+                `;
+                
+                data.orderItems.forEach(item => {
+                    orderDetailsHTML += `<div>• ${item.name} (${item.quantity}x) - Rp ${(item.price * item.quantity).toLocaleString()}</div>`;
+                });
+                
+                orderDetailsHTML += `
+                            </div>
+                            <div class="font-bold text-lg text-pink-600 mt-2">Total: Rp ${data.totalPrice.toLocaleString()}</div>
+                        </div>
+                    </div>
+                `;
+                
+                modalOrderSummary.innerHTML = orderDetailsHTML;
+                
+            } else if (type === 'contact') {
+                // Contact success modal
+                modalIcon.className = 'success-icon contact-icon';
+                modalIcon.innerHTML = `
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                `;
+                modalTitle.textContent = 'Pesan Berhasil Dikirim! 📧';
+                modalMessage.textContent = 'Terima kasih telah menghubungi kami! Pesan Anda telah berhasil diterima dan tim AulCake akan merespons dalam waktu 1x24 jam.';
+                modalDetails.style.display = 'none';
+            }
+            
+            // Show modal with animation
+            modal.classList.add('show');
+            
+            // Add confetti effect
+            createConfetti();
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('show');
+        }
+
+        // Contact WhatsApp
+        function contactWhatsApp() {
+            const phoneNumber = '6282498735734'; // Format internasional tanpa +
+            const message = encodeURIComponent('Halo AulCake! Saya ingin menanyakan tentang pesanan saya.');
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+            
+            window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+            closeModal();
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#f59e0b', '#ef4444', '#10b981', '#3b82f6', '#8b5cf6', '#f97316'];
+            const modal = document.querySelector('.modal-content');
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    
+                    modal.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        if (confetti.parentNode) {
+                            confetti.parentNode.removeChild(confetti);
+                        }
+                    }, 5000);
+                }, i * 50);
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const contactData = {
+                nama: this.querySelector('input[type="text"]').value,
+                email: this.querySelector('input[type="email"]').value,
+                pesan: this.querySelector('textarea').value,
+                waktu_kirim: new Date().toISOString(),
+                tipe: 'kontak'
+            };
+            
+            // Submit to Google Sheets
+            submitContactToGoogleSheets(contactData);
+            
+            showSuccessModal('contact');
+            this.reset();
+        });
+
+        // Submit contact form to Google Sheets
+        function submitContactToGoogleSheets(contactData) {
+            // URL Google Apps Script Web App yang sama (ganti dengan URL Anda)
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbxGGOsvjTi3a40dA3gAswKpX5uwWQCfWabD6ZjpC5ix-wASc0ZX1HIsMGBwy0xG/exec';
+            
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(contactData)
+            })
+            .then(() => {
+                console.log('Pesan kontak berhasil dikirim ke Google Sheets');
+            })
+            .catch((error) => {
+                console.log('Pesan kontak tetap terkirim (mode no-cors)');
+            });
+        }
+
+        // Set minimum date to today
+        document.getElementById('pickupDate').min = new Date().toISOString().split('T')[0];
+
+        // Falling cakes animation
+        function createFallingCake(containerId) {
+            const cakeEmojis = ['🧁', '🍰', '🎂', '🍪', '🥧', '🍩', '🧁', '🍰'];
+            const fallingContainer = document.getElementById(containerId);
+            
+            if (!fallingContainer) return;
+            
+            const cake = document.createElement('div');
+            cake.className = 'cake-emoji';
+            cake.textContent = cakeEmojis[Math.floor(Math.random() * cakeEmojis.length)];
+            
+            // Random position and animation duration
+            cake.style.left = Math.random() * 100 + '%';
+            cake.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            cake.style.animationDelay = Math.random() * 2 + 's';
+            
+            fallingContainer.appendChild(cake);
+            
+            // Remove cake after animation
+            setTimeout(() => {
+                if (cake.parentNode) {
+                    cake.parentNode.removeChild(cake);
+                }
+            }, 8000);
+        }
+
+        // Start falling cakes animation for specific container
+        function startFallingCakes(containerId) {
+            createFallingCake(containerId);
+            setTimeout(() => startFallingCakes(containerId), Math.random() * 1000 + 500);
+        }
+
+        // Initialize falling cakes when page loads
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                startFallingCakes('falling-cakes');
+                startFallingCakes('falling-cakes-menu');
+                startFallingCakes('falling-cakes-order');
+                startFallingCakes('falling-cakes-contact');
+                startFallingCakes('falling-cakes-membership');
+            }, 1000);
+        });
+
+        // Membership form functions
+        function switchForm(formType) {
+            const signinForm = document.getElementById('signin-form');
+            const signupForm = document.getElementById('signup-form');
+            
+            if (formType === 'signin') {
+                signinForm.classList.add('active');
+                signupForm.classList.remove('active');
+            } else {
+                signupForm.classList.add('active');
+                signinForm.classList.remove('active');
+            }
+        }
+
+        function togglePassword(inputId) {
+            const passwordInput = document.getElementById(inputId);
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+            } else {
+                passwordInput.type = 'password';
+            }
+        }
+
+        // Fungsi untuk submit data ke spreadsheet yang sesuai
+        async function submitToMembershipSheets(data, type) {
+            try {
+                const response = await fetch(MEMBERSHIP_SHEETS_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        type: type,
+                        data: data,
+                        timestamp: new Date().toISOString()
+                    })
+                });
+                return true;
+            } catch (error) {
+                console.error('Error submitting to Membership Sheets:', error);
+                return false;
+            }
+        }
+
+        // Function to get user data from Membership Sheets for authentication
+        async function getUserFromGoogleSheets(emailOrUsername) {
+            try {
+                const response = await fetch(MEMBERSHIP_SHEETS_URL + '?action=getUser&email=' + encodeURIComponent(emailOrUsername), {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                
+                if (response.ok) {
+                    const userData = await response.json();
+                    return userData;
+                } else {
+                    return null;
+                }
+            } catch (error) {
+                console.error('Error fetching user data:', error);
+                return null;
+            }
+        }
+
+        // Function to check if email already exists in Membership Sheets
+        async function checkEmailExists(email) {
+            try {
+                const response = await fetch(MEMBERSHIP_SHEETS_URL + '?action=checkEmail&email=' + encodeURIComponent(email), {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    return result.exists;
+                } else {
+                    return false;
+                }
+            } catch (error) {
+                console.error('Error checking email:', error);
+                return false;
+            }
+        }
+
+        // Simple hash function for password (client-side)
+        function hashPassword(password) {
+            let hash = 0;
+            for (let i = 0; i < password.length; i++) {
+                const char = password.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return Math.abs(hash).toString(16);
+        }
+
+        // Verify password by comparing hashes
+        function verifyPassword(password, hash) {
+            const calculatedHash = hashPassword(password);
+            return calculatedHash === hash;
+        }
+
+        // Show error popup
+        function showErrorPopup(message) {
+            showNotification(message, 'error');
+        }
+
+        // Show success popup
+        function showSuccessPopup(message) {
+            showNotification(message, 'success');
+        }
+
+        // Sign In Form Submission
+        document.getElementById('signinForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '⏳ Verifikasi data...';
+            submitBtn.disabled = true;
+            
+            const emailOrPhone = this.querySelector('input[type="text"]').value.trim();
+            const password = this.querySelector('input[type="password"]').value;
+            
+            if (!emailOrPhone || !password) {
+                showErrorPopup('Silakan masukkan email/telepon dan kata sandi.');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                return;
+            }
+            
+            try {
+                // Get user data from Google Sheets
+                const userData = await getUserFromGoogleSheets(emailOrPhone);
+                
+                if (!userData || !userData.found) {
+                    showErrorPopup('Email atau telepon tidak ditemukan. Silakan periksa kembali atau daftar akun baru.');
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    return;
+                }
+                
+                // Verify password
+                const isPasswordValid = verifyPassword(password, userData.passwordHash);
+                
+                if (!isPasswordValid) {
+                    showErrorPopup('Kata sandi salah. Silakan periksa kembali kata sandi Anda.');
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    return;
+                }
+                
+                // Login successful - save login activity
+                const loginData = {
+                    email: userData.email,
+                    nama: userData.nama,
+                    loginDate: new Date().toLocaleDateString('id-ID'),
+                    loginTime: new Date().toLocaleTimeString('id-ID'),
+                    userAgent: navigator.userAgent,
+                    loginStatus: 'BERHASIL'
+                };
+                
+                await submitToMembershipSheets(loginData, 'login_activity');
+                
+                // Store user session
+                sessionStorage.setItem('aulcakeUser', JSON.stringify({
+                    email: userData.email,
+                    nama: userData.nama,
+                    loginTime: new Date().toISOString()
+                }));
+                
+                showSuccessPopup(`Selamat datang kembali, ${userData.nama}! Login berhasil. ✨`);
+                this.reset();
+                
+                setTimeout(() => {
+                    showPage('home');
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                showErrorPopup('Terjadi kesalahan saat login. Silakan coba lagi.');
+            }
+            
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        });
+
+        // Sign Up Form Submission
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            // Get form data
+            const nama = this.querySelector('input[type="text"]').value.trim();
+            const email = this.querySelectorAll('input[type="email"]')[0].value.trim();
+            const telepon = this.querySelector('input[type="tel"]').value.trim();
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            // Validation
+            if (!nama || !email || !telepon || !password || !confirmPassword) {
+                showErrorPopup('Semua field harus diisi. Silakan lengkapi data Anda.');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showErrorPopup('Kata sandi dan konfirmasi tidak cocok. Silakan periksa kembali.');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showErrorPopup('Kata sandi harus minimal 8 karakter. Silakan buat kata sandi yang lebih kuat.');
+                return;
+            }
+            
+            // Email format validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showErrorPopup('Format email tidak valid. Silakan masukkan email yang benar.');
+                return;
+            }
+            
+            // WhatsApp number validation
+            if (telepon.length < 10 || !telepon.startsWith('08')) {
+                showErrorPopup('Nomor WhatsApp harus dimulai dengan 08 dan minimal 10 digit.');
+                return;
+            }
+            
+            submitBtn.innerHTML = '⏳ Memeriksa email...';
+            submitBtn.disabled = true;
+            
+            try {
+                // Check if email already exists
+                const emailExists = await checkEmailExists(email);
+                
+                if (emailExists) {
+                    showErrorPopup('Email sudah terdaftar. Silakan gunakan email lain atau login dengan akun yang sudah ada.');
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    return;
+                }
+                
+                submitBtn.innerHTML = '⏳ Membuat akun...';
+                
+                // Hash password before storing
+                const passwordHash = hashPassword(password);
+                
+                // Prepare registration data
+                const registerData = {
+                    nama: nama,
+                    email: email,
+                    telepon: telepon,
+                    passwordHash: passwordHash,
+                    tanggalDaftar: new Date().toLocaleDateString('id-ID'),
+                    waktuDaftar: new Date().toLocaleTimeString('id-ID'),
+                    statusMember: 'AKTIF',
+                    tipeKeanggotaan: 'PREMIUM',
+                    userAgent: navigator.userAgent
+                };
+                
+                const success = await submitToMembershipSheets(registerData, 'register');
+                
+                if (success) {
+                    showSuccessPopup(`Selamat ${nama}! Akun AulCake Anda berhasil dibuat. Silakan login untuk menikmati benefit eksklusif! 🎉`);
+                    this.reset();
+                    
+                    setTimeout(() => {
+                        switchForm('signin');
+                        showNotification('Silakan login dengan akun Anda', 'info');
+                    }, 2000);
+                } else {
+                    showErrorPopup('Terjadi kesalahan saat membuat akun. Silakan coba lagi.');
+                }
+                
+            } catch (error) {
+                console.error('Registration error:', error);
+                showErrorPopup('Terjadi kesalahan saat membuat akun. Silakan coba lagi.');
+            }
+            
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986b6c73e4d19c69',t:'MTc1OTE0ODMxMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
